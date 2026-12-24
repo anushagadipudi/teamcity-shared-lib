@@ -31,6 +31,18 @@
       <scope>compile</scope>
     </dependency>
   </dependencies>
+  <repositories>
+    <repository>
+      <id>teamcity-server</id>
+      <url>https://atm-tester-teamcity.teslamotors.com/app/dsl-plugins-repository</url>
+    </repository>
+  </repositories>
+  <pluginRepositories>
+    <pluginRepository>
+      <id>teamcity-server</id>
+      <url>https://atm-tester-teamcity.teslamotors.com/app/dsl-plugins-repository</url>
+    </pluginRepository>
+  </pluginRepositories>
   <build>
     <plugins>
       <plugin>
