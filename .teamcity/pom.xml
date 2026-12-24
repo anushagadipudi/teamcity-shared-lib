@@ -53,7 +53,7 @@
         <version>${teamcity.dsl.version}</version>
         <extensions>true</extensions>
         <configuration>
-          <dstDir>${project.basedir}/..</dstDir>
+          <dstDir>${project.build.directory}/generated-configs</dstDir>
         </configuration>
       </plugin>
       <plugin>
