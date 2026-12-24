@@ -52,6 +52,9 @@
         <artifactId>teamcity-configs-maven-plugin</artifactId>
         <version>${teamcity.dsl.version}</version>
         <extensions>true</extensions>
+        <configuration>
+          <dstDir>${project.basedir}/..</dstDir>
+        </configuration>
       </plugin>
       <plugin>
         <groupId>org.jetbrains.kotlin</groupId>
