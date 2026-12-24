@@ -36,11 +36,19 @@
       <id>teamcity-server</id>
       <url>https://atm-tester-teamcity.teslamotors.com/app/dsl-plugins-repository</url>
     </repository>
+    <repository>
+      <id>jetbrains</id>
+      <url>https://download.jetbrains.com/teamcity-repository</url>
+    </repository>
   </repositories>
   <pluginRepositories>
     <pluginRepository>
       <id>teamcity-server</id>
       <url>https://atm-tester-teamcity.teslamotors.com/app/dsl-plugins-repository</url>
+    </pluginRepository>
+    <pluginRepository>
+      <id>jetbrains</id>
+      <url>https://download.jetbrains.com/teamcity-repository</url>
     </pluginRepository>
   </pluginRepositories>
   <build>
