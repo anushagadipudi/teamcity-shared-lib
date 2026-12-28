@@ -51,6 +51,16 @@ object TeamcitySharedLib : Project({
     name = "teamcity-shared-lib"
 
     vcsRoot(TeamcitySharedLib_GitGithubComAnushagadipudiTeamcitySharedLibGitRefsHeadsMain)
+
+    buildType(TeamcitySharedLib_Build)
+})
+
+object TeamcitySharedLib_Build : BuildType({
+    name = "Build"
+
+    vcs {
+        root(TeamcitySharedLib_GitGithubComAnushagadipudiTeamcitySharedLibGitRefsHeadsMain)
+    }
 })
 
 object TeamcitySharedLib_GitGithubComAnushagadipudiTeamcitySharedLibGitRefsHeadsMain : GitVcsRoot({
