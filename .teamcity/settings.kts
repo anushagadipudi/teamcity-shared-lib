@@ -1,7 +1,5 @@
 import jetbrains.buildServer.configs.kotlin.*
 import jetbrains.buildServer.configs.kotlin.projectFeatures.buildReportTab
-import jetbrains.buildServer.configs.kotlin.triggers.vcs
-import jetbrains.buildServer.configs.kotlin.vcs.GitVcsRoot
 
 /*
 The settings script is an entry point for defining a TeamCity
@@ -44,43 +42,10 @@ project {
         }
     }
 
-    subProject(Tcdevopspoc)
+    subProject(TeamcitySharedLib)
 }
 
 
-object Tcdevopspoc : Project({
-    name = "tcdevopspoc"
-
-    vcsRoot(Tcdevopspoc_GitGithubComAnushagadipudiTcdevopspocGitRefsHeadsMaster)
-
-    buildType(Tcdevopspoc_BuildAndPushDockerImage)
-})
-
-object Tcdevopspoc_BuildAndPushDockerImage : BuildType({
-    name = "Build and Push Docker Image"
-
-    vcs {
-        root(Tcdevopspoc_GitGithubComAnushagadipudiTcdevopspocGitRefsHeadsMaster)
-    }
-
-    triggers {
-        vcs {
-            branchFilter = """
-                +:master
-                +:main
-                +:r/*
-                +:refs/pull/*/head
-            """.trimIndent()
-        }
-    }
-})
-
-object Tcdevopspoc_GitGithubComAnushagadipudiTcdevopspocGitRefsHeadsMaster : GitVcsRoot({
-    name = "git@github.com:anushagadipudi/tcdevopspoc.git#refs/heads/master"
-    url = "git@github.com:anushagadipudi/tcdevopspoc.git"
-    branch = "refs/heads/master"
-    branchSpec = "refs/heads/*"
-    authMethod = uploadedKey {
-        uploadedKey = "id_ed25519"
-    }
+object TeamcitySharedLib : Project({
+    name = "teamcity-shared-lib"
 })
