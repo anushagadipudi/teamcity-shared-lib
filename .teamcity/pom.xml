@@ -1,10 +1,10 @@
 <?xml version="1.0"?>
 <project>
   <modelVersion>4.0.0</modelVersion>
-  <name>_Root Config DSL Script</name>
-  <groupId>_Root</groupId>
-  <artifactId>_Root_dsl</artifactId>
-  <version>1.0-SNAPSHOT</version>
+  <name>TeamCity Shared DSL Library</name>
+  <groupId>com.tesla.teamcity</groupId>
+  <artifactId>teamcity-shared-lib</artifactId>
+  <version>1.0.0</version>
 
   <parent>
     <groupId>org.jetbrains.teamcity</groupId>
