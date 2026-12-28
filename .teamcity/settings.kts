@@ -1,4 +1,5 @@
 import jetbrains.buildServer.configs.kotlin.*
+import jetbrains.buildServer.configs.kotlin.buildSteps.maven
 import jetbrains.buildServer.configs.kotlin.projectFeatures.buildReportTab
 import jetbrains.buildServer.configs.kotlin.vcs.GitVcsRoot
 
@@ -60,6 +61,15 @@ object TeamcitySharedLib_Build : BuildType({
 
     vcs {
         root(TeamcitySharedLib_GitGithubComAnushagadipudiTeamcitySharedLibGitRefsHeadsMain)
+    }
+
+    steps {
+        maven {
+            id = "Maven2"
+            goals = "clean test"
+            pomLocation = ".teamcity/pom.xml"
+            runnerArgs = "-Dmaven.test.failure.ignore=true"
+        }
     }
 })
 
