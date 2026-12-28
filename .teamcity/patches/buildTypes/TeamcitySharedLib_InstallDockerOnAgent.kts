@@ -2,6 +2,7 @@ package patches.buildTypes
 
 import jetbrains.buildServer.configs.kotlin.*
 import jetbrains.buildServer.configs.kotlin.BuildType
+import jetbrains.buildServer.configs.kotlin.buildSteps.script
 import jetbrains.buildServer.configs.kotlin.ui.*
 
 /*
@@ -12,5 +13,19 @@ in the project with id = 'TeamcitySharedLib', and delete the patch script.
 create(DslContext.settingsRoot.id, BuildType({
     id("TeamcitySharedLib_InstallDockerOnAgent")
     name = "Install Docker on Agent"
+
+    steps {
+        script {
+            name = "Install Docker on Agent"
+            id = "Install_Docker_on_Agent"
+            scriptContent = """
+                sudo apt-get update -y
+                sudo apt-get install -y docker.io
+                sudo systemctl start docker
+                sudo systemctl enable docker
+                sudo usermod -aG docker ${'$'}(whoami)
+            """.trimIndent()
+        }
+    }
 }))
 
