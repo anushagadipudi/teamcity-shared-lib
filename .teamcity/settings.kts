@@ -1,5 +1,6 @@
 import jetbrains.buildServer.configs.kotlin.*
 import jetbrains.buildServer.configs.kotlin.projectFeatures.buildReportTab
+import jetbrains.buildServer.configs.kotlin.triggers.vcs
 import jetbrains.buildServer.configs.kotlin.vcs.GitVcsRoot
 
 /*
@@ -51,6 +52,27 @@ object Tcdevopspoc : Project({
     name = "tcdevopspoc"
 
     vcsRoot(Tcdevopspoc_GitGithubComAnushagadipudiTcdevopspocGitRefsHeadsMaster)
+
+    buildType(Tcdevopspoc_BuildAndPushDockerImage)
+})
+
+object Tcdevopspoc_BuildAndPushDockerImage : BuildType({
+    name = "Build and Push Docker Image"
+
+    vcs {
+        root(Tcdevopspoc_GitGithubComAnushagadipudiTcdevopspocGitRefsHeadsMaster)
+    }
+
+    triggers {
+        vcs {
+            branchFilter = """
+                +:master
+                +:main
+                +:r/*
+                +:refs/pull/*/head
+            """.trimIndent()
+        }
+    }
 })
 
 object Tcdevopspoc_GitGithubComAnushagadipudiTcdevopspocGitRefsHeadsMaster : GitVcsRoot({
