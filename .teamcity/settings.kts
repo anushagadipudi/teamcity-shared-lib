@@ -41,4 +41,11 @@ project {
             preventDependencyCleanup = false
         }
     }
+
+    subProject(Tcdevopspoc)
 }
+
+
+object Tcdevopspoc : Project({
+    name = "tcdevopspoc"
+})
