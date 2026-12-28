@@ -1,5 +1,6 @@
 import jetbrains.buildServer.configs.kotlin.*
 import jetbrains.buildServer.configs.kotlin.projectFeatures.buildReportTab
+import jetbrains.buildServer.configs.kotlin.vcs.GitVcsRoot
 
 /*
 The settings script is an entry point for defining a TeamCity
@@ -48,4 +49,16 @@ project {
 
 object Tcdevopspoc : Project({
     name = "tcdevopspoc"
+
+    vcsRoot(Tcdevopspoc_GitGithubComAnushagadipudiTcdevopspocGitRefsHeadsMaster)
+})
+
+object Tcdevopspoc_GitGithubComAnushagadipudiTcdevopspocGitRefsHeadsMaster : GitVcsRoot({
+    name = "git@github.com:anushagadipudi/tcdevopspoc.git#refs/heads/master"
+    url = "git@github.com:anushagadipudi/tcdevopspoc.git"
+    branch = "refs/heads/master"
+    branchSpec = "refs/heads/*"
+    authMethod = uploadedKey {
+        uploadedKey = "id_ed25519"
+    }
 })
