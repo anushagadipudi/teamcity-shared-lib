@@ -1,5 +1,6 @@
 import jetbrains.buildServer.configs.kotlin.*
 import jetbrains.buildServer.configs.kotlin.projectFeatures.buildReportTab
+import jetbrains.buildServer.configs.kotlin.vcs.GitVcsRoot
 
 /*
 The settings script is an entry point for defining a TeamCity
@@ -48,4 +49,16 @@ project {
 
 object TeamcitySharedLib : Project({
     name = "teamcity-shared-lib"
+
+    vcsRoot(TeamcitySharedLib_GitGithubComAnushagadipudiTeamcitySharedLibGitRefsHeadsMain)
+})
+
+object TeamcitySharedLib_GitGithubComAnushagadipudiTeamcitySharedLibGitRefsHeadsMain : GitVcsRoot({
+    name = "git@github.com:anushagadipudi/teamcity-shared-lib.git#refs/heads/main"
+    url = "git@github.com:anushagadipudi/teamcity-shared-lib.git"
+    branch = "refs/heads/main"
+    branchSpec = "refs/heads/*"
+    authMethod = uploadedKey {
+        uploadedKey = "id_ed25519"
+    }
 })
