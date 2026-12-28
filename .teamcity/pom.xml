@@ -4,7 +4,7 @@
   <name>TeamCity Shared DSL Library</name>
   <groupId>com.tesla.teamcity</groupId>
   <artifactId>teamcity-shared-lib</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
 
   <parent>
     <groupId>org.jetbrains.teamcity</groupId>
