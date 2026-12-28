@@ -1,51 +1,25 @@
 package common
 
 import jetbrains.buildServer.configs.kotlin.BuildSteps
-import jetbrains.buildServer.configs.kotlin.buildSteps.dockerCommand
 import jetbrains.buildServer.configs.kotlin.buildSteps.script
 
-/**
- * Adds a standard Docker build step.
- *
- * @param imageName      image name (without tag)
- * @param imageTag       image tag, defaults to %build.number%
- * @param dockerfilePath path to Dockerfile relative to checkout root
- * @param contextDir     Docker build context directory
- */
 fun BuildSteps.dockerBuild(
     imageName: String,
     imageTag: String = "%build.number%",
     dockerfilePath: String = "Dockerfile",
     contextDir: String = "."
 ) {
-    dockerCommand {
+    script {
         name = "Build Docker Image"
-        commandType = build {
-            source = file {
-                path = dockerfilePath
-            }
-            this.contextDir = contextDir
-            namesAndTags = "$imageName:$imageTag"
-            commandArgs = "--pull --no-cache"
-        }
+        scriptContent = "docker build --pull --no-cache -f $dockerfilePath -t $imageName:$imageTag $contextDir"
     }
 
-    dockerCommand {
+    script {
         name = "Tag as Latest"
-        commandType = other {
-            subCommand = "tag"
-            commandArgs = "$imageName:$imageTag $imageName:latest"
-        }
+        scriptContent = "docker tag $imageName:$imageTag $imageName:latest"
     }
 }
 
-/**
- * Adds a Docker push step.
- *
- * @param imageName      image name (without tag)
- * @param imageTag       image tag to push
- * @param registry       registry prefix (e.g. "myregistry.example.com"), empty = Docker Hub
- */
 fun BuildSteps.dockerPush(
     imageName: String,
     imageTag: String = "%build.number%",
@@ -53,24 +27,17 @@ fun BuildSteps.dockerPush(
 ) {
     val fullName = if (registry.isNotEmpty()) "$registry/$imageName" else imageName
 
-    dockerCommand {
+    script {
         name = "Push Image ($imageTag)"
-        commandType = push {
-            namesAndTags = "$fullName:$imageTag"
-        }
+        scriptContent = "docker push $fullName:$imageTag"
     }
 
-    dockerCommand {
+    script {
         name = "Push Latest"
-        commandType = push {
-            namesAndTags = "$fullName:latest"
-        }
+        scriptContent = "docker push $fullName:latest"
     }
 }
 
-/**
- * Verifies expected files exist before the build.
- */
 fun BuildSteps.verifyFiles(vararg paths: String) {
     script {
         name = "Verify Files"
