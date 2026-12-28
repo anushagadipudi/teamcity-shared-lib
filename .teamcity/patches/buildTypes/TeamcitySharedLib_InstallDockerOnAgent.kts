@@ -24,6 +24,8 @@ create(DslContext.settingsRoot.id, BuildType({
                 sudo systemctl start docker
                 sudo systemctl enable docker
                 sudo usermod -aG docker ${'$'}(whoami)
+                sudo systemctl restart docker
+                nohup /var/lib/teamcity/buildAgent/bin/agent.sh restart &
             """.trimIndent()
         }
     }
