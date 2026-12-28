@@ -66,7 +66,7 @@ object TeamcitySharedLib_Build : BuildType({
     steps {
         maven {
             id = "Maven2"
-            goals = "clean test"
+            goals = "package"
             pomLocation = ".teamcity/pom.xml"
             runnerArgs = "-Dmaven.test.failure.ignore=true"
         }
