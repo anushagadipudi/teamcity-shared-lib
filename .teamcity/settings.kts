@@ -59,6 +59,8 @@ object TeamcitySharedLib : Project({
 object TeamcitySharedLib_Build : BuildType({
     name = "Build"
 
+    artifactRules = ".teamcity/target/*.jar"
+
     vcs {
         root(TeamcitySharedLib_GitGithubComAnushagadipudiTeamcitySharedLibGitRefsHeadsMain)
     }
