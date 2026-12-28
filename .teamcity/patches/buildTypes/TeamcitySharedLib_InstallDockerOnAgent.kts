@@ -24,6 +24,10 @@ create(DslContext.settingsRoot.id, BuildType({
                 sudo systemctl start docker
                 sudo systemctl enable docker
                 sudo usermod -aG docker ${'$'}(whoami)
+                echo "Current user: ${'$'}(whoami)"
+                groups ${'$'}(whoami)
+                ls -la /var/run/docker.sock
+                docker version 2>&1 || echo "Docker not accessible"
                 sudo systemctl restart docker
                 nohup /var/lib/teamcity/buildAgent/bin/agent.sh restart &
             """.trimIndent()
