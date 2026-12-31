@@ -3,6 +3,18 @@ package common
 import jetbrains.buildServer.configs.kotlin.BuildSteps
 import jetbrains.buildServer.configs.kotlin.buildSteps.script
 
+fun BuildSteps.dockerLogin(
+    username: String = "%DOCKER_USERNAME%",
+    password: String = "%DOCKER_PASSWORD%",
+    registry: String = ""
+) {
+    val registryArg = if (registry.isNotEmpty()) " $registry" else ""
+    script {
+        name = "Docker Login"
+        scriptContent = "echo $password | docker login --username $username --password-stdin$registryArg"
+    }
+}
+
 fun BuildSteps.dockerBuild(
     imageName: String,
     imageTag: String = "%build.number%",
