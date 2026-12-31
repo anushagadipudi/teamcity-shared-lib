@@ -30,7 +30,7 @@ object DockerBuildTemplate : Template({
             dockerfilePath = "%DOCKERFILE_PATH%",
             contextDir = "%DOCKER_CONTEXT%"
         )
-        dockerPush("%IMAGE_NAME%", "%IMAGE_TAG%", "%DOCKER_REGISTRY%")
+        dockerPush("%IMAGE_NAME%", "%IMAGE_TAG%")
     }
 
     triggers {
